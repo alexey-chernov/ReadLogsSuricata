@@ -599,6 +599,32 @@ def event_details(event_id):
         event_details_pretty=details_pretty,
     )
 
+# Сторінка вибору періоду для відображення стаистики
+@app.route('/statistic')
+def all_period_statistic():
+    query = """
+    		SELECT period, SUM(count)::INT AS summcount
+		    FROM public.event_statistic_types
+		    GROUP BY period
+		    ORDER BY period
+    """
+    data_frame = get_data_from_db(query)
+    period_with_count = data_frame.to_dict('records')
+    return render_template('period_statistic.html', items=period_with_count)
+
+# Сторінка відображення графіків для вибраного періоду
+@app.route('/period_statistic_withperiodname/<period>')
+def statistic_withperiodname(period):    
+    query_pie = f"SELECT period, event_type, count FROM public.event_statistic_types WHERE period = '{period}'"
+    df_pie = get_data_from_db(query_pie)
+    pie_chart = generate_pie_chart(df_pie)
+
+    query_line = f"SELECT period, hour, count FROM public.event_statistic_days WHERE period = '{period}'"
+    df_line = get_data_from_db(query_line)
+    line_chart = generate_line_chart(df_line)
+
+    return render_template('period_statistic_withgrafik.html', pie_chart=pie_chart, line_chart=line_chart, period=period)
+
 
 if __name__ == '__main__':    
     app.run(debug=True)

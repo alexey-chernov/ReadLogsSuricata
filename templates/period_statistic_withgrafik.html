@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналіз логів Suricata</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+        nav a {
+            margin: 0 15px;
+            color: blue;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #fff;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            flex: 1 1 45%; /* Для двох колонок на великих екранах */
+            min-width: 300px;
+        }
+        .chart img {
+            max-width: 100%;
+            height: auto;
+        }
+        .data-table-container {
+            margin: 40px auto;
+            max-width: 900px;
+            text-align: left;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-top: 10px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">        
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/date_filter">Фільтр по даті</a>
+            <a href="/period_filter">Фільтр за період</a>
+            <a href="/ip_info">Інформація по IP</a>
+            <a href="/statistic">Статистика</a>
+            <a href="/fast-log">Переглянути Fast.log</a>
+        </nav>
+
+        <h1>Статистика подій Suricata за вказаний період </h1>
+
+        <h2 style="margin-top: 30px;">Результати за період {{ period }}</h2>
+
+        <div class="chart">
+            <h2>Розподіл типів подій Suricata</h2>
+            <img src="data:image/png;base64,{{ pie_chart }}" alt="Кругова діаграма типів подій">             
+        </div>
+        <div class="chart">
+            <h2>Кількість подій у часі</h2>
+            <img src="data:image/png;base64,{{ line_chart }}" alt="Лінійний графік подій у часі">
+        </div>   
+    </div>
+    
+</body>
+</html>
